@@ -20,3 +20,15 @@ Install database<br/>
 Copy and edit config.php<br/>
 `cp /var/www/dynamic_wpad/config.php.example /var/www/dynamic_wpad/config.php`<br/>
 `nano /var/www/dynamic_wpad/config.php`
+
+Create apache2 site-config /etc/apache2/sites-available/wpad.conf
+```xml
+<VirtualHost *:80>
+  ServerName wpad.<domain>.<tld>
+  DocumentRoot /var/www/dynamic_wpad
+</VirtualHost>
+```
+
+`a2ensite wpad`
+
+`service apache2 reload`
