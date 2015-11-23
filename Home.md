@@ -10,10 +10,15 @@ Dynamic-WPAD is a small project to deploy different wpad.dat files in a network 
 
 ## Create the Database
 
+Create database for dynamic_wpad
 `echo "create database wpad;" | mysql`
 
-`wget https://github.com/arogarth/dynamic_wpad/archive/master.zip`
+Clone Project to local web directory
+`git clone https://github.com/arogarth/dynamic_wpad /var/www/dynamic_wpad`
 
-`unzip -d master.zip /var/www`
+Install database
+`mysql < /var/www/dynamic_wpad/etc/database.sql`
 
-`mv /var/www/dynamic_wpad-master /var/www/dynamic_wpad`
+Copy and edit config.php
+`cp /var/www/dynamic_wpad/config.php.example /var/www/dynamic_wpad/config.php`
+`nano /var/www/dynamic_wpad/config.php`
